@@ -13,8 +13,6 @@ Query the Letta PostgreSQL database running inside the `letta-server` Docker con
 - Container has PostgreSQL at `postgresql://letta:letta@localhost:5432/letta`
 - Data persisted at `~/.letta/.persist/pgdata/` on host machine
 
-For persistence architecture and agent lifecycle, see `src/bruce/agents/letta-agent.md`.
-
 ## Quick Commands
 
 ### List agents

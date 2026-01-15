@@ -1,6 +1,6 @@
-# Bruce Documentation Standards
+# Documentation Standards
 
-Core standards for all Bruce documentation.
+Core standards for project documentation.
 
 ## 1. Information Hierarchy
 
@@ -12,13 +12,13 @@ Documentation follows a three-level hierarchy:
 - Project philosophy and context
 - Links to deeper documentation
 
-**Module README** (`src/bruce/mcp/README.md`):
+**Module README** (e.g., `src/services/README.md`):
 - Module purpose and responsibilities
 - API overview (what's exposed)
 - Integration patterns
 - Cross-cutting concerns
 
-**Component README** (`src/bruce/mcp/calendar/README.md`):
+**Component README** (e.g., `src/services/calendar/README.md`):
 - Implementation details
 - Usage examples
 - Component-specific patterns
@@ -57,13 +57,13 @@ Documentation follows a three-level hierarchy:
 ## 3. Code Examples vs File References
 
 **Use code snippets** (keep ≤5 lines):
-- CLI commands: `uv run bruce "What's the weather?"`
+- CLI commands: `npm run dev`, `python main.py`
 - Minimal syntax: `@tool` decorator usage
 - Config templates: JSON/YAML examples
-- Import statements: `from bruce.mcp import sdk_servers`
+- Import statements: `from myproject.services import handler`
 
 **Use file references** (>5 lines or duplicates implementation):
-- Implementation details: "See `src/bruce/mcp/sdk_adapters/weather.py` for tool definitions"
+- Implementation details: "See `src/services/weather/handler.py` for implementation"
 - Full class definitions
 - Complete function implementations
 - Anything that duplicates actual code
@@ -74,7 +74,7 @@ Documentation follows a three-level hierarchy:
 
 ## 4. Claude Code Optimisation
 
-Documentation is optimised for Claude Code to work ON Bruce, not learn basics.
+Documentation should be optimised for Claude Code to work on the codebase effectively.
 
 **Focus on**:
 - WHY decisions were made
@@ -86,14 +86,14 @@ Documentation is optimised for Claude Code to work ON Bruce, not learn basics.
 **Avoid** ("suck-eggs" content):
 - Tutorial content ("What is Python?")
 - Boilerplate ("This is the README for...")
-- Generic explanations without Bruce context
+- Generic explanations without project context
 - Step-by-step instructions that code comments would cover
-- Migration notes explaining deprecated patterns (Claude Code doesn't need history)
+- Migration notes explaining deprecated patterns
 - "Best practices" stating obvious things
-- Verbose CLI output examples (Claude can see actual output)
-- "Future Enhancements" sections (move to backlog with `to-review` label)
+- Verbose CLI output examples
+- "Future Enhancements" sections (move to backlog/issues)
 
-**Rule**: Every doc should answer "What does Claude need to know to work on this?"
+**Rule**: Every doc should answer "What does someone need to know to work on this?"
 
 ## 5. Technical Accuracy
 
@@ -110,16 +110,14 @@ Documentation is optimised for Claude Code to work ON Bruce, not learn basics.
 - References to removed features
 - Inconsistent naming (tool vs function vs method)
 
-## 6. Australian English
+## 6. Language Consistency
 
-**Standard spellings**:
-- colour (not color)
-- organise (not organize)
-- centre (not center)
-- analyse (not analyze)
-- optimise (not optimize)
-- behaviour (not behavior)
-- favour (not favor)
+**Maintain consistent spelling throughout the project.** If the project has a documented locale preference (e.g., in CLAUDE.md or a style guide), follow it. Common variations to watch:
+
+- British/Australian: colour, organise, centre, analyse
+- American: color, organize, center, analyze
+
+Pick one style and use it consistently across all documentation.
 
 ## 7. Maintenance Principles
 

@@ -5,9 +5,9 @@ description: Review documentation for hierarchy, accuracy, AI-readability, and m
 
 # Documentation Review
 
-Review Bruce documentation against standards in `.claude/skills/cc-doc-checker/standards.md`.
+Review project documentation against the standards in `references/standards.md`.
 
-**Good models**: `agents/metrics/README.md` (45 lines), `web/src/lib/utils/README.md` (13 lines)
+**What makes good documentation**: Concise, focused READMEs that explain WHY, not just WHAT. Avoid duplication across hierarchy levels.
 
 ## Review Checklist
 
@@ -35,8 +35,8 @@ For each doc, check these areas (details in doc-standards.md):
 - Verify file paths exist
 - Check function signatures match code
 
-### 6. Australian English (Standard #6)
-- Scan for American spellings
+### 6. Language Consistency (Standard #6)
+- Scan for spelling inconsistencies (check project's locale preference if documented)
 
 ### 7. Scattered References
 ```bash
@@ -61,7 +61,7 @@ Catch stale references in CLAUDE.md, PATTERNS.md, other READMEs.
 **Priority guide:**
 - Critical: Incorrect paths/APIs, confusing duplicates, status language in impl docs
 - Moderate: Code blocks → file refs, missing WHY, inconsistent terms
-- Minor: American spellings, wording tweaks
+- Minor: Spelling inconsistencies, wording tweaks
 
 ## Validation
 

@@ -1,13 +1,12 @@
 ---
 name: cc-consistency-checker
-description: Check how new implementation fits with existing Bruce patterns and architecture. Use after implementation report to assess consistency.
-version: 1.0.0
+description: Check how new implementation fits with existing project patterns and architecture. Use after implementation report to assess consistency.
 ---
 
 # Design Consistency Check
 
 ## Purpose
-Analyze how the new implementation fits with the rest of Bruce's architecture,
+Analyze how the new implementation fits with the project's existing architecture,
 patterns, and conventions. Identify inconsistencies and recommend adjustments.
 
 ## When to Activate
@@ -19,17 +18,17 @@ patterns, and conventions. Identify inconsistencies and recommend adjustments.
 ## What to Check
 
 ### 1. Pattern Consistency
-Compare this implementation to similar code in Bruce:
-- "Weather adapter uses @tool decorators, but memory server uses classes"
+Compare this implementation to similar code in the project:
+- "Service A uses @tool decorators, but Service B uses classes"
 - "This returns dict, but other adapters return Pydantic models"
 - "Error handling here differs from calendar's approach"
 
 Read existing similar implementations to find patterns.
 
 ### 2. Architectural Fit
-Does this align with Bruce's architecture?
-- Check CLAUDE.md for documented patterns
-- Compare to existing server/adapter implementations
+Does this align with the project's architecture?
+- Check project documentation (CLAUDE.md, PATTERNS.md, etc.) for documented patterns
+- Compare to existing implementations
 - Look at dependency flow (does it follow the same direction?)
 - Check abstraction levels (too concrete? too abstract?)
 
@@ -40,8 +39,8 @@ Compare naming and structure:
 - "File structure differs from calendar implementation"
 
 ### 4. Technology Stack Consistency
-Check if choices match the rest of Bruce:
-- Async vs sync (what does rest of Bruce use?)
+Check if choices match the rest of the project:
+- Async vs sync (what does the rest of the codebase use?)
 - Type hints style (what's the project standard?)
 - Error handling approach (exceptions vs Result types?)
 - Testing patterns (fixtures? mocks? what's standard?)
@@ -66,7 +65,7 @@ If this exposes an API:
 - [Inconsistency 2]: ...
 
 **Architectural Assessment:**
-- Does this fit Bruce's overall structure?
+- Does this fit the project's overall structure?
 - Any red flags about coupling, dependencies?
 - Does it follow separation of concerns?
 
@@ -116,24 +115,24 @@ For each inconsistency, suggest:
 
 ```
 **Pattern Comparison:**
-Looking at existing MCP adapters:
-- memory: Uses class-based tools (src/bruce/mcp/memory/service.py)
-- calendar: Uses @tool decorators (src/bruce/mcp/calendar/service.py)
-- Weather: Now uses @tool decorators (matches calendar)
+Looking at existing service implementations:
+- Service A: Uses class-based tools (src/services/a/handler.py)
+- Service B: Uses @tool decorators (src/services/b/handler.py)
+- New Service: Uses @tool decorators (matches Service B)
 
 **Inconsistency:**
-Memory server uses different pattern. This creates confusion about
-which approach to use for future servers.
+Service A uses a different pattern. This creates confusion about
+which approach to use for future services.
 
 **Recommendation:**
-1. Accept divergence for now (weather PoC)
-2. After calendar migration, decide on standard pattern
-3. Refactor memory to match if SDK pattern proves better
-4. Document decision in CLAUDE.md
+1. Accept divergence for now (new service is a proof-of-concept)
+2. After validation, decide on standard pattern
+3. Refactor Service A to match if new pattern proves better
+4. Document decision in project documentation
 
 **Reason:**
-Too early to refactor memory. Let's validate SDK approach with
-2-3 servers first, then standardize.
+Too early to refactor Service A. Let's validate the new approach with
+2-3 services first, then standardize.
 ```
 
 ## After This Check

@@ -2,44 +2,36 @@
 # List tools attached to a Letta agent
 #
 # Usage:
-#   ./list_tools.sh                    # Lists tools for default (general) agent
-#   ./list_tools.sh --agent music      # Lists tools for music agent
-#   ./list_tools.sh --agent general    # Lists tools for general agent
+#   ./list_tools.sh                    # Lists tools for default agent
+#   ./list_tools.sh --agent NAME       # Lists tools for named agent
 #   ./list_tools.sh <agent_id>         # Lists tools for specific agent ID
-#   ./list_tools.sh --list             # Shows all Bruce agents
+#   ./list_tools.sh --list             # Shows all agents
+#   ./list_tools.sh --all              # Lists ALL tools with agent attachments
 
 LETTA_API="http://localhost:8283"
-DEFAULT_AGENT="bruce-general"
-
-# Agent aliases (compatible with bash 3.x on macOS)
-get_agent_name() {
-    case "$1" in
-        general) echo "bruce-general" ;;
-        music) echo "bruce-music" ;;
-        *) echo "" ;;
-    esac
-}
+# Set your default agent name here, or leave empty to require explicit selection
+DEFAULT_AGENT="${LETTA_DEFAULT_AGENT:-}"
 
 show_usage() {
     echo "Usage:"
-    echo "  ./list_tools.sh                    # Lists tools for general agent (default)"
-    echo "  ./list_tools.sh --agent music      # Lists tools for music agent"
-    echo "  ./list_tools.sh --agent general    # Lists tools for general agent"
+    echo "  ./list_tools.sh                    # Lists tools for default agent (if set)"
+    echo "  ./list_tools.sh --agent NAME       # Lists tools for named agent"
     echo "  ./list_tools.sh --all              # Lists ALL custom tools with agent attachments"
-    echo "  ./list_tools.sh --list             # Shows all Bruce agents"
+    echo "  ./list_tools.sh --list             # Shows all agents"
     echo "  ./list_tools.sh <agent_id>         # Lists tools for specific agent ID"
+    echo ""
+    echo "Set LETTA_DEFAULT_AGENT env var to configure default agent name."
 }
 
 if [[ "$1" == "--list" || "$1" == "--find-agent" ]]; then
-    echo "=== Bruce Letta Agents ==="
+    echo "=== Letta Agents ==="
     curl -s "$LETTA_API/v1/agents/" | python3 -c "
 import json, sys
 agents = json.load(sys.stdin)
 print(f\"{'id':50} {'name':20}\")
 print('-' * 72)
 for a in sorted(agents, key=lambda x: x['name']):
-    if a['name'].startswith('bruce-'):
-        print(f\"{a['id']:50} {a['name']:20}\")"
+    print(f\"{a['id']:50} {a['name']:20}\")"
     exit 0
 fi
 
@@ -55,9 +47,9 @@ api = '$LETTA_API'
 with urllib.request.urlopen(f'{api}/v1/tools/?limit=500') as r:
     tools = json.load(r)
 
-# Get all bruce agents
+# Get all agents
 with urllib.request.urlopen(f'{api}/v1/agents/?limit=100') as r:
-    agents = [a for a in json.load(r) if a['name'].startswith('bruce-')]
+    agents = json.load(r)
 
 # For each agent, get their tools (with high limit)
 agent_tools = {}
@@ -67,7 +59,7 @@ for agent in agents:
             for t in json.load(r):
                 if t['id'] not in agent_tools:
                     agent_tools[t['id']] = []
-                agent_tools[t['id']].append(agent['name'].replace('bruce-', ''))
+                agent_tools[t['id']].append(agent['name'])
     except Exception:
         pass
 
@@ -89,21 +81,21 @@ fi
 AGENT_NAME="$DEFAULT_AGENT"
 if [[ "$1" == "--agent" || "$1" == "-a" ]]; then
     if [[ -z "$2" ]]; then
-        echo "Error: --agent requires a value (general or music)"
+        echo "Error: --agent requires an agent name"
         exit 1
     fi
-    ALIAS="$2"
-    RESOLVED=$(get_agent_name "$ALIAS")
-    if [[ -n "$RESOLVED" ]]; then
-        AGENT_NAME="$RESOLVED"
-    else
-        echo "Error: Unknown agent '$ALIAS'. Available: general, music"
-        exit 1
-    fi
+    AGENT_NAME="$2"
     shift 2
 elif [[ -n "$1" ]]; then
     # Direct agent ID provided
     AGENT_ID="$1"
+fi
+
+# Check if we have an agent to query
+if [[ -z "$AGENT_ID" && -z "$AGENT_NAME" ]]; then
+    echo "Error: No agent specified. Use --agent NAME or set LETTA_DEFAULT_AGENT."
+    show_usage
+    exit 1
 fi
 
 # Find agent by name if not directly provided

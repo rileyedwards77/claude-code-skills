@@ -1,7 +1,6 @@
 ---
 name: cc-design-facilitator
 description: Facilitate design thinking through Socratic questioning after implementation and consistency checks. Use to help engineer think through implications and decisions.
-version: 1.0.0
 ---
 
 # Design Review Facilitator
@@ -117,7 +116,7 @@ crashes - memory leak, unexpected data format, whatever?"
 
 Engineer: "Takes down the whole process. Subprocess version was isolated."
 
-You: "Is that acceptable? What's the recovery time if Bruce crashes?"
+You: "Is that acceptable? What's the recovery time if the service crashes?"
 
 Engineer: "Systemd restarts it... probably 5 seconds? Annoying but not terrible."
 

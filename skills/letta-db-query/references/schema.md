@@ -86,7 +86,7 @@ Registered MCP servers.
 | Column | Type | Description |
 |--------|------|-------------|
 | id | varchar | Server UUID |
-| server_name | varchar | Server name (e.g., `bruce-calendar`) |
+| server_name | varchar | Server name (e.g., `my-calendar`) |
 | config | json | Server configuration |
 
 ### `letta.mcp_tools`

@@ -43,13 +43,13 @@ Key questions:
 - There's a TODO/FIXME referencing it
 - The feature is still valuable
 
-## Bruce-Specific False Positives
+## Common False Positives
 
-### Always allowlist:
+### Patterns to allowlist:
 - `model_config` - Pydantic v2 config
 - `@field_validator` / `@computed_field` methods
 - FastAPI route handlers (`@router.get/post`)
-- MCP tools (`@tool` decorator in sdk_adapters/)
+- MCP tools (`@tool` decorator)
 - Click commands (`@click.command()`)
 - `__exit__` params: `exc_type`, `exc_val`, `exc_tb`
 

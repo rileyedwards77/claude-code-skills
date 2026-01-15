@@ -7,17 +7,19 @@ description: Run all code quality checks (ruff, pyright, vulture, pytest, bun ch
 
 ## Run All Checks
 
+Adjust paths to match your project structure:
+
 ```bash
-# Python backend
-uv run ruff check src/bruce/
-uv run pyright src/bruce/
-uv run vulture src/bruce/ config/vulture_allowlist.py
+# Python backend (example)
+uv run ruff check src/
+uv run pyright src/
+uv run vulture src/ config/vulture_allowlist.py
 uv run pytest tests/ -v --ignore=tests/integration
 
-# TypeScript/Svelte frontend
-cd src/bruce/web && bun run check
-cd src/bruce/web && bun run lint
-cd src/bruce/web && bun run knip
+# TypeScript/Svelte frontend (example)
+cd frontend && bun run check
+cd frontend && bun run lint
+cd frontend && bun run knip
 ```
 
 Fix issues properly - no `# type: ignore`, `# noqa`, or `@ts-ignore` bandaids.
@@ -30,7 +32,7 @@ After running the checks above, ask the user if they want to run integration tes
 uv run pytest tests/integration/ -v
 ```
 
-Integration tests require external services (Letta server, etc.) and take longer to run.
+Integration tests require external services and take longer to run.
 
 ## Report Line Changes
 
@@ -50,7 +52,7 @@ Dead code needs investigation before removing or allowlisting. See `references/v
 
 ### TypeScript/Svelte (knip)
 
-Knip finds unused files, exports, and dependencies in the frontend. Config at `src/bruce/web/knip.config.ts`.
+Knip finds unused files, exports, and dependencies in the frontend.
 
 **Quick decision:**
 1. Framework pattern? → Add to ignoreExports/ignoreDependencies in knip config

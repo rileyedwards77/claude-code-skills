@@ -49,13 +49,13 @@ For each MCP server, check:
 - [ ] Schema file named `schemas.py` (not `analysis_schemas.py` etc.)
 - [ ] Request and response models in same file
 
-### 6. SDK Adapters (src/bruce/mcp/sdk_adapters/)
-- [ ] SDK adapter exists and mirrors MCP server tools
+### 6. SDK/Client Adapters (if applicable)
+- [ ] Client adapter exists and mirrors MCP server tools (if project uses adapters)
 - [ ] Inline `input_schema` dicts have same optimisations as Pydantic models
-- [ ] Tool names match between MCP server and SDK adapter
-- [ ] Bug fixes applied to both (e.g., column name corrections)
+- [ ] Tool names match between MCP server and client adapter
+- [ ] Bug fixes applied to both implementations
 
-**Note:** SDK adapters use inline JSON schemas, not Pydantic models. Apply same description trimming principles:
+**Note:** If using inline JSON schemas (not Pydantic), apply same description trimming principles:
 ```python
 # Before
 "start_date": {"type": "string", "format": "date-time", "description": "Start date/time (ISO 8601)"}

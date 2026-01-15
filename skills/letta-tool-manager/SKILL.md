@@ -8,30 +8,24 @@ description: Create and discover Letta agent tools. Use when adding new tools, l
 ## Discover Tools
 
 ```bash
-.claude/skills/letta-tool-manager/scripts/list_tools.sh              # tools for bruce-general
-.claude/skills/letta-tool-manager/scripts/list_tools.sh --agent music # tools for bruce-music
+.claude/skills/letta-tool-manager/scripts/list_tools.sh              # tools for default agent
+.claude/skills/letta-tool-manager/scripts/list_tools.sh --agent NAME # tools for specific agent
 .claude/skills/letta-tool-manager/scripts/list_tools.sh --all        # all tools + which agents
 .claude/skills/letta-tool-manager/scripts/list_tools.sh --list       # list all agents
 ```
 
 Output includes schema sizes and context usage summary.
 
-## Check UI Categories
-
-Compare tool names against patterns in `src/bruce/web/src/lib/config/tool-categories.ts`.
-
-Tools falling to `default` category need patterns added.
-
 ## Create New Tools
 
 **Choose pattern:**
 - **Direct tools** - Run in Letta sandbox, use `requests` for external APIs
-- **HTTP bridge tools** - Call Bruce/Letta API for local operations (filesystem, memory blocks)
+- **HTTP bridge tools** - Call your backend API for local operations (filesystem, memory blocks)
 
 **Steps:**
-1. Create `src/bruce/agents/letta/tools/{tool_name}.py` using template
-2. Update `tools/__init__.py` to register
-3. Add to `scripts/letta/register_tools.py` (if single-tool with `register()` function)
+1. Create tool module using template (see `references/tool-template.md`)
+2. Update your tools `__init__.py` to register
+3. Add to your registration script (if using single-tool registration)
 4. Restart backend to register with Letta
 
 See [references/tool-template.md](references/tool-template.md) for boilerplate and examples.

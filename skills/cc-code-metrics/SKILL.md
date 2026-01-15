@@ -1,7 +1,6 @@
 ---
 name: cc-code-metrics
 description: Measure quantitative changes to codebase - lines added/removed, complexity, dependencies, test coverage. Use after implementation to validate claims like "simplified by removing 500 lines" or when reviewing code changes.
-version: 1.0.0
 ---
 
 # Code Metrics Analysis
@@ -281,7 +280,7 @@ You: "I'll analyze the code metrics for the weather adapter implementation."
 - Import statements: +4 added, -6 removed
 
 ## Notable Patterns
-- Significant code reduction in src/bruce/mcp/weather/
+- Significant code reduction in the weather service
 - Removed entire subprocess management layer
 - Added SDK adapter layer (simpler)
 - Test coverage maintained (ratio improved slightly)

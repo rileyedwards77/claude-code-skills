@@ -48,6 +48,6 @@ Use this template when generating the final metrics report.
 ## Validation Against Claims
 [If engineer made claims like "removed 500 lines", validate them here]
 - Claim: "Removed ~500 lines of subprocess code"
-  Actual: Removed XXX lines from src/bruce/mcp/
+  Actual: Removed XXX lines from target directory
   Status: ✅ Validated / ⚠️ Partial / ❌ Doesn't match
 ```

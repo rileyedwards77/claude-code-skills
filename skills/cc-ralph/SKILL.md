@@ -9,7 +9,7 @@ Execute any task using Ralph Wiggum's iterative loop with safe defaults.
 
 **Why use this instead of `ralph-wiggum:ralph-loop`?**
 - Safe defaults: max 10 iterations, default `TASK COMPLETE` promise
-- Built-in task review: prompt includes `/cc-task-workflow` at the end
+- Built-in task review: prompt includes `/cc-task-workflow -q` at the end
 - Structured workflow with sensible defaults
 
 ## Usage
@@ -69,7 +69,7 @@ Where `{PROMPT}` is:
 ## Task
 {task description}
 
-At the end, run /cc-task-workflow and address any shortcuts or concerns identified.
+At the end, run /cc-task-workflow -q to review the implementation and address any shortcuts or concerns identified.
 
 ## Success Criteria
 - Task requirements fully implemented

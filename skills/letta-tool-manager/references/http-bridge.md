@@ -6,7 +6,7 @@ Tools run inside Letta's Docker sandbox. For operations requiring local resource
 
 | Target | Hostname | Use Case |
 |--------|----------|----------|
-| Bruce API | `host.docker.internal:5050` | Delegations, file ops |
+| Your Backend API | `host.docker.internal:YOUR_PORT` | Custom operations, file ops |
 | Letta API | `host.docker.internal:8283` | Block creation/deletion |
 
 **Never use `localhost`** - it refers to the container, not the host.
@@ -17,7 +17,7 @@ Tools run inside Letta's Docker sandbox. For operations requiring local resource
 TOOL_SOURCE = '''
 def my_bridge_tool(param: str) -> dict:
     import requests
-    url = "http://host.docker.internal:5050/api/my-endpoint"
+    url = "http://host.docker.internal:YOUR_PORT/api/my-endpoint"
     try:
         resp = requests.post(url, json={"param": param}, timeout=60)
         resp.raise_for_status()
@@ -50,9 +50,9 @@ requests.post("http://host.docker.internal:8283/v1/blocks", json={...})
 | Attach block | PATCH | `/v1/agents/{agent_id}/core-memory/blocks/attach/{block_id}/` |
 | Detach block | PATCH | `/v1/agents/{agent_id}/core-memory/blocks/detach/{block_id}/` |
 
-## Reading Memory Blocks (from Bruce API, not tool)
+## Reading Memory Blocks (from your Backend API)
 
-When your Bruce API endpoint needs to read Letta memory blocks:
+When your backend API endpoint needs to read Letta memory blocks:
 
 **Use AsyncLetta in async FastAPI endpoints:**
 ```python
@@ -96,13 +96,9 @@ To update a tool:
 Quick re-registration script:
 ```python
 from letta_client import Letta
-from bruce.agents.letta.tools import your_module
+from your_project.tools import your_module
 
 client = Letta(base_url='http://localhost:8283')
 agent_id = 'agent-...'
 your_module.ensure_attached(client, agent_id)
 ```
-
-## Architecture Decision
-
-See `docs/designs/letta-http-bridge.md` for the full ADR on why HTTP bridge is used instead of `agent_state.memory` methods.

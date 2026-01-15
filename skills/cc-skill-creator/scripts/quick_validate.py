@@ -12,7 +12,7 @@ from typing import Any, cast
 import yaml
 
 
-ALLOWED_PROPERTIES = {"name", "description", "license", "allowed-tools", "metadata"}
+ALLOWED_PROPERTIES = {"name", "description"}
 
 
 def _validate_frontmatter_structure(content: str) -> tuple[dict[str, Any] | None, str | None]:

@@ -52,9 +52,9 @@ Key pages to review:
 
 **Load framework documentation:**
 
-- **MCP Best Practices**: [📋 View Best Practices](./reference/mcp_best_practices.md) - Core guidelines
+- **MCP Best Practices**: [📋 View Best Practices](./references/mcp_best_practices.md) - Core guidelines
 - **Python SDK**: Use WebFetch to load `https://raw.githubusercontent.com/modelcontextprotocol/python-sdk/main/README.md`
-- [🐍 Python Guide](./reference/python_mcp_server.md) - Python patterns and examples
+- [🐍 Python Guide](./references/python_mcp_server.md) - Python patterns and examples
 
 #### 1.4 Plan Your Implementation
 
@@ -70,7 +70,7 @@ Prioritize comprehensive API coverage. List endpoints to implement, starting wit
 
 #### 2.1 Set Up Project Structure
 
-See [🐍 Python Guide](./reference/python_mcp_server.md) for module organization and dependencies.
+See [🐍 Python Guide](./references/python_mcp_server.md) for module organization and dependencies.
 
 #### 2.2 Implement Core Infrastructure
 
@@ -126,7 +126,7 @@ Review for:
 - Verify syntax: `python -m py_compile your_server.py`
 - Test with MCP Inspector: `npx @modelcontextprotocol/inspector`
 
-See [🐍 Python Guide](./reference/python_mcp_server.md) for detailed testing approaches and quality checklists.
+See [🐍 Python Guide](./references/python_mcp_server.md) for detailed testing approaches and quality checklists.
 
 ---
 
@@ -134,7 +134,7 @@ See [🐍 Python Guide](./reference/python_mcp_server.md) for detailed testing a
 
 After implementing your MCP server, create comprehensive evaluations to test its effectiveness.
 
-**Load [✅ Evaluation Guide](./reference/evaluation.md) for complete evaluation guidelines.**
+**Load [✅ Evaluation Guide](./references/evaluation.md) for complete evaluation guidelines.**
 
 #### 4.1 Understand Evaluation Purpose
 
@@ -183,7 +183,7 @@ Load these resources as needed during development:
 
 ### Core MCP Documentation (Load First)
 - **MCP Protocol**: Start with sitemap at `https://modelcontextprotocol.io/sitemap.xml`, then fetch specific pages with `.md` suffix
-- [📋 MCP Best Practices](./reference/mcp_best_practices.md) - Universal MCP guidelines including:
+- [📋 MCP Best Practices](./references/mcp_best_practices.md) - Universal MCP guidelines including:
   - Server and tool naming conventions
   - Response format guidelines (JSON vs Markdown)
   - Pagination best practices
@@ -194,7 +194,7 @@ Load these resources as needed during development:
 - **Python SDK**: Fetch from `https://raw.githubusercontent.com/modelcontextprotocol/python-sdk/main/README.md`
 
 ### Implementation Guide (Load During Phase 2)
-- [🐍 Python Implementation Guide](./reference/python_mcp_server.md) - Complete Python/FastMCP guide with:
+- [🐍 Python Implementation Guide](./references/python_mcp_server.md) - Complete Python/FastMCP guide with:
   - Server initialization patterns
   - Pydantic model examples
   - Tool registration with `@mcp.tool`
@@ -202,7 +202,7 @@ Load these resources as needed during development:
   - Quality checklist
 
 ### Evaluation Guide (Load During Phase 4)
-- [✅ Evaluation Guide](./reference/evaluation.md) - Complete evaluation creation guide with:
+- [✅ Evaluation Guide](./references/evaluation.md) - Complete evaluation creation guide with:
   - Question creation guidelines
   - Answer verification strategies
   - XML format specifications

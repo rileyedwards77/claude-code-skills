@@ -45,20 +45,25 @@ Think of Claude as exploring a path: a narrow bridge with cliffs needs specific 
 
 ### Naming Convention
 
-Skills use **kebab-case** with domain prefixes:
+Skills use **kebab-case**. Official guidelines prefer **gerund form** (`processing-pdfs`, `analyzing-spreadsheets`), but noun-phrase alternatives are acceptable.
 
-**Prefixes (required):**
-- `bruce-` - Bruce project infrastructure (logs, metrics, startup)
-- `cc-` - Claude Code features and workflows (skills, MCP, dev patterns)
+**For standalone skills** (no domain categorisation needed), prefer gerund form:
+- `processing-pdfs`
+- `analyzing-spreadsheets`
+- `managing-databases`
+
+**For skill collections** that benefit from categorisation, use `{prefix}-{noun}-{action}` pattern:
+
+**Prefixes:**
+- `cc-` - Claude Code features and workflows
 - `letta-` - Letta agent management
+- `your-project-` - Project-specific skills
 
-**Action Suffixes (use consistently):**
-- `-checker` - Assessment/quality tools (cc-code-checker, cc-doc-checker)
-- `-creator` - Creation tools (cc-skill-creator, letta-agent-creator)
-- `-manager` - Management/CRUD tools (letta-memory-manager)
-- `-planner` - Design/architecture guidance (letta-agent-planner)
-- `-query` - Database/data querying (bruce-metrics-query, letta-db-query)
-- `-sync` - Synchronisation tools (letta-scratchpad-sync)
+**Action Suffixes:**
+- `-checker` - Assessment/quality tools (cc-code-checker)
+- `-creator` - Creation tools (cc-skill-creator)
+- `-manager` - Management/CRUD tools (letta-tool-manager)
+- `-query` - Database/data querying (letta-db-query)
 - `-workflow` - Multi-step workflows (cc-task-workflow)
 - `-report` - Reporting tools (cc-impl-report)
 - `-facilitator` - Discussion/Socratic tools (cc-design-facilitator)
@@ -66,12 +71,6 @@ Skills use **kebab-case** with domain prefixes:
 **Exceptions:**
 - Metaphors: `letta-doctor` (diagnose/fix)
 - Proper nouns: `cc-ralph` (Ralph Wiggum technique)
-- External names: `letta-memory-architect` (from Letta)
-
-**Examples:**
-- `cc-mcp-creator` not `mcp-builder`
-- `bruce-log-reader` not `log-reader`
-- `letta-archival-checker` not `archival-quality`
 
 ### Anatomy of a Skill
 
@@ -183,7 +182,7 @@ For Skills with multiple domains, organize content by domain to avoid loading ir
 ```
 bigquery-skill/
 ├── SKILL.md (overview and navigation)
-└── reference/
+└── references/
     ├── finance.md (revenue, billing metrics)
     ├── sales.md (opportunities, pipeline)
     ├── product.md (API usage, features)
